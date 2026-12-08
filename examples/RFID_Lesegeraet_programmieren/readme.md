@@ -8,7 +8,7 @@ Nur deine Zugangskarte bekommt Zugang.
 ## Serieller Monitor
 
 - öffne den Seriellen Monitor
-- stelle die Geschwindigkeit auf 9600 ein
+- stelle die Geschwindigkeit auf 115200 ein
 - halte eine Karte an den Leser - angezeigt wird die ID und `Zugang erlaubt: 1` oder `0`
 
 ## Eigene Zugangskarte

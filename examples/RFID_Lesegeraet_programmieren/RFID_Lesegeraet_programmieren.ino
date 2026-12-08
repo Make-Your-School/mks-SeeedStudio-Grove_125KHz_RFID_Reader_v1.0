@@ -27,7 +27,7 @@ char Zugangskarte[12] = "020077115F3B";
 void setup()
 {
   SoftSerial.begin(9600);
-  Serial.begin(9600);
+  Serial.begin(115200);
 }
 
 void loop()

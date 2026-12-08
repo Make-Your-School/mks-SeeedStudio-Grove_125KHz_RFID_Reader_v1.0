@@ -8,5 +8,5 @@ Alles was der RFID Reader empfängt wird an den Computer weitergeleitet.
 ## Serieller Monitor
 
 - öffne den Seriellen Monitor
-- stelle die Geschwindigkeit auf 9600 ein
+- stelle die Geschwindigkeit auf 115200 ein
 - halte eine RFID Karte an den Leser - ihre Daten erscheinen im Monitor

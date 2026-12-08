@@ -12,7 +12,7 @@ int count = 0;
 void setup() {
     RFID.begin(9600);
 
-    Serial.begin(9600);
+    Serial.begin(115200);
     delay(100);
     Serial.flush();
     Serial.println("RFID Reader - Los geht's");
