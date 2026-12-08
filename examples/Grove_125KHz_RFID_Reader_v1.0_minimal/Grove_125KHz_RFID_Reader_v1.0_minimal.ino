@@ -3,48 +3,53 @@
 
 #include <SoftwareSerial.h>
 
-SoftwareSerial RFID(2, 3);
+// auf diesem Pin empfängt der Arduino Daten vom RFID Leser
+const int rxPin = 2;
+// auf diesem Pin sendet der Arduino Daten an den RFID Leser
+const int txPin = 3;
+// Größe des Zwischenspeichers
+const int speicherGroesse = 64;
+
+// eine zweite Serielle Verbindung - zum RFID Leser
+SoftwareSerial rfidSerial(rxPin, txPin);
+
 // Zwischenspeicher für die empfangenen Daten
-unsigned char buffer[64];
+unsigned char speicher[speicherGroesse];
 // Anzahl der Zeichen im Zwischenspeicher
-int count = 0;
+int anzahl = 0;
 
 void setup() {
-    RFID.begin(9600);
-
+    delay(500);
     Serial.begin(115200);
-    delay(100);
-    Serial.flush();
-    Serial.println("RFID Reader - Los geht's");
+    unsigned long startZeit = millis();
+    while ((!Serial) && ((millis() - startZeit) < 6000)) {
+        // warte bis der computer sich mit dem Arduino Seriell verbunden hat.
+        // oder mache nach über 6s warten ohne Verbindung weiter.
+        1;
+    }
+    delay(500);
+    Serial.println("Grove_125KHz_RFID_Reader_v1.0_minimal.ino");
+
+    // die Geschwindigkeit des RFID Lesers
+    rfidSerial.begin(9600);
 }
 
 void loop() {
     // wenn Daten vom RFID Leser ankommen..
-    if (RFID.available()) {
+    if (rfidSerial.available()) {
         // lese alle Daten in den Zwischenspeicher
-        while (RFID.available()) {
-            buffer[count++] = RFID.read();
-            if (count == 64)
-                break;
+        while (rfidSerial.available() && anzahl < speicherGroesse) {
+            speicher[anzahl] = rfidSerial.read();
+            anzahl = anzahl + 1;
         }
         // sende den Zwischenspeicher an den Computer
-        Serial.write(buffer, count);
-        // leere den Zwischenspeicher
-        clearBufferArray();
-        // und beginne wieder von vorne zu zählen
-        count = 0;
+        Serial.write(speicher, anzahl);
+        // der Zwischenspeicher ist wieder leer
+        anzahl = 0;
     }
     // wenn Daten vom Computer ankommen..
     if (Serial.available()) {
         // ..sende sie an den RFID Leser
-        RFID.write(Serial.read());
-    }
-}
-
-void clearBufferArray() {
-    // leert den Zwischenspeicher
-    // setze jede Stelle auf NULL
-    for (int i = 0; i < count; i++) {
-        buffer[i] = NULL;
+        rfidSerial.write(Serial.read());
     }
 }
