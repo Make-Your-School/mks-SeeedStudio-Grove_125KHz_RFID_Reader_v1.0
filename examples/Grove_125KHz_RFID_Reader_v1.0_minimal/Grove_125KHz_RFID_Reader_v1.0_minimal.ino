@@ -4,9 +4,9 @@
 #include <SoftwareSerial.h>
 
 SoftwareSerial RFID(2, 3);
-// buffer array for data receive over serial port
+// Zwischenspeicher für die empfangenen Daten
 unsigned char buffer[64];
-// counter for buffer array
+// Anzahl der Zeichen im Zwischenspeicher
 int count = 0;
 
 void setup() {
@@ -19,36 +19,31 @@ void setup() {
 }
 
 void loop() {
-    // if date is coming from software serial port ==> data is coming from
-    // RFID shield
+    // wenn Daten vom RFID Leser ankommen..
     if (RFID.available()) {
-        // reading data into char array
+        // lese alle Daten in den Zwischenspeicher
         while (RFID.available()) {
-            // writing data into array
             buffer[count++] = RFID.read();
             if (count == 64)
                 break;
         }
-        // if no data transmission ends, write
-        // buffer to hardware serial port
+        // sende den Zwischenspeicher an den Computer
         Serial.write(buffer, count);
-        // call clearBufferArray function to clear the
-        // stored data from the array
+        // leere den Zwischenspeicher
         clearBufferArray();
-        // set counter of while loop to zero
+        // und beginne wieder von vorne zu zählen
         count = 0;
     }
-    // if data is available on hardware serial port ==>
-    // data is coming from PC or notebook
+    // wenn Daten vom Computer ankommen..
     if (Serial.available()) {
-        // write it to the RFID shield
+        // ..sende sie an den RFID Leser
         RFID.write(Serial.read());
     }
 }
 
 void clearBufferArray() {
-    // function to clear buffer array
-    // clear all index of array with command NULL
+    // leert den Zwischenspeicher
+    // setze jede Stelle auf NULL
     for (int i = 0; i < count; i++) {
         buffer[i] = NULL;
     }
