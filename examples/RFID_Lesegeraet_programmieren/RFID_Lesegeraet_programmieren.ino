@@ -1,3 +1,6 @@
+// Beispiel für eine Zugangskontrolle mit RFID Karten.
+// für eine Anleitung schaue in die readme.md Datei.
+
 /*
   RFID_Lesegeraet_programmieren
 

@@ -1,3 +1,6 @@
+// Beispiel um RFID Karten Personen zuzuordnen.
+// für eine Anleitung schaue in die readme.md Datei.
+
 /*
   RDM6300-125KHz-RFID
 

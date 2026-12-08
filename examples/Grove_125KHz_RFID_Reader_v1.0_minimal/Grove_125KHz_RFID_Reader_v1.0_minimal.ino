@@ -1,7 +1,5 @@
-// link between the computer and the RFID Shield
-// at 9600 bps 8-N-1
-// Computer is connected to Hardware UART
-// SoftSerial Shield is connected to the Software UART:D2 & D3
+// minimal Beispiel um Daten vom RFID Reader zu empfangen.
+// für eine Anleitung schaue in die readme.md Datei.
 
 #include <SoftwareSerial.h>
 
