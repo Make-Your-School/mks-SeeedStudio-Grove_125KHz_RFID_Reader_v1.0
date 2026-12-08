@@ -7,16 +7,11 @@
 const int rxPin = 2;
 // auf diesem Pin sendet der Arduino Daten an den RFID Leser
 const int txPin = 3;
-// Größe des Zwischenspeichers
-const int speicherGroesse = 64;
+// mit diesem Zeichen beendet der RFID Leser die Daten einer Karte
+const char endeZeichen = 0x03;
 
 // eine zweite Serielle Verbindung - zum RFID Leser
 SoftwareSerial rfidSerial(rxPin, txPin);
-
-// Zwischenspeicher für die empfangenen Daten
-unsigned char speicher[speicherGroesse];
-// Anzahl der Zeichen im Zwischenspeicher
-int anzahl = 0;
 
 void setup() {
     delay(500);
@@ -37,15 +32,13 @@ void setup() {
 void loop() {
     // wenn Daten vom RFID Leser ankommen..
     if (rfidSerial.available()) {
-        // lese alle Daten in den Zwischenspeicher
-        while (rfidSerial.available() && anzahl < speicherGroesse) {
-            speicher[anzahl] = rfidSerial.read();
-            anzahl = anzahl + 1;
+        char zeichen = rfidSerial.read();
+        // ..sende sie an den Computer
+        Serial.write(zeichen);
+        // nach jeder Karte eine neue Zeile beginnen
+        if (zeichen == endeZeichen) {
+            Serial.println();
         }
-        // sende den Zwischenspeicher an den Computer
-        Serial.write(speicher, anzahl);
-        // der Zwischenspeicher ist wieder leer
-        anzahl = 0;
     }
     // wenn Daten vom Computer ankommen..
     if (Serial.available()) {

@@ -18,7 +18,7 @@ const int rxPin = 2;
 // auf diesem Pin sendet der Arduino Daten an den RFID Leser
 const int txPin = 3;
 // ID unserer Zugangskarte (12 Zeichen)
-const char zugangsKarte[] = "020077115F3B";
+const char zugangsKarte[] = "0113E8B0CE84";
 
 // eine zweite Serielle Verbindung - zum RFID Leser
 SoftwareSerial rfidSerial(rxPin, txPin);

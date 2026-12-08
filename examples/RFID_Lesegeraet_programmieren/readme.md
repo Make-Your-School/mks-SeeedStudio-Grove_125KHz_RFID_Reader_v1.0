@@ -1,7 +1,5 @@
 # RFID - Zugangskontrolle
 
-> **Hinweis:** dieses Beispiel wurde noch nicht mit dem RFID Leser getestet.
-
 Nur deine Zugangskarte bekommt Zugang.
 
 - schließe den RFID Reader an Pin D2 auf dem Grove Shield an (nutzt D2 und D3)

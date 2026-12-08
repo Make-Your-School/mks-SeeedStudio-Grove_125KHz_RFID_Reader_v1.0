@@ -26,8 +26,8 @@ struct Person {
 // hier die eigenen Karten eintragen.
 // die ID ohne führende Nullen schreiben!
 const Person personen[] = {
-    {230583729, "Bob", 17},
-    {272930485, "Orange", 35},
+    {334016718, "Bob", 17},
+    {13007523, "Orange", 35},
 };
 
 // Anzahl der Einträge: Größe der Liste geteilt durch die Größe eines Eintrags

@@ -1,7 +1,5 @@
 # RFID - ID dekodieren
 
-> **Hinweis:** dieses Beispiel wurde noch nicht mit dem RFID Leser getestet.
-
 Die ID einer RFID Karte wird als Zahl angezeigt.
 
 - schließe den RFID Reader an Pin D2 auf dem Grove Shield an (nutzt D2 und D3)

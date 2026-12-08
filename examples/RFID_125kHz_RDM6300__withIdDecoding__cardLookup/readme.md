@@ -1,7 +1,5 @@
 # RFID - Karten erkennen
 
-> **Hinweis:** dieses Beispiel wurde noch nicht mit dem RFID Leser getestet.
-
 Bekannte RFID Karten werden einer Person zugeordnet.
 
 - schließe den RFID Reader an Pin D2 auf dem Grove Shield an (nutzt D2 und D3)
