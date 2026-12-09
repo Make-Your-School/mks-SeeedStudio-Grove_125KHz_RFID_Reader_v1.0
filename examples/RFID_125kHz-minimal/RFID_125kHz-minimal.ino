@@ -23,7 +23,7 @@ void setup() {
         1;
     }
     delay(500);
-    Serial.println("Grove_125KHz_RFID_Reader_v1.0_minimal.ino");
+    Serial.println("RFID_125kHz-minimal.ino");
 
     // die Geschwindigkeit des RFID Lesers
     rfidSerial.begin(9600);

@@ -43,7 +43,7 @@ void setup() {
         1;
     }
     delay(500);
-    Serial.println("RFID_125kHz_RDM6300__withIdDecoding__cardLookup.ino");
+    Serial.println("RFID_125kHz-withIdDecodingCardLookup.ino");
 
     starteRFID();
 }

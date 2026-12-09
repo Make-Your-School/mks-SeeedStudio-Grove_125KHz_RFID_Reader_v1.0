@@ -13,7 +13,7 @@ https://electropeak.com/learn/interfacing-rdm6300-125khz-rfid-reader-module-with
 
 20220531 s-light.eu stefan krüger
 extracted RFID code into extra file and some light tweaks.
-https://github.com/s-light/MYS__52-RFID-Leser/blob/master/examples/RFID_125kHz_RDM6300__withIdDecoding/RFID_125kHz_RDM6300__withIdDecoding.ino
+https://github.com/s-light/MYS__52-RFID-Leser/blob/master/examples/RFID_125kHz-withIdDecoding/RFID_125kHz-withIdDecoding.ino
 
 24.05.2025 s-light.eu stefan krüger
 tweaked converting tag and checksum

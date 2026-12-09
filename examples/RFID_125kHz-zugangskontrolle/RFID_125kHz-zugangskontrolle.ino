@@ -2,7 +2,7 @@
 // für eine Anleitung schaue in die readme.md Datei.
 
 /*
-  RFID_Lesegeraet_programmieren
+  RFID_125kHz-zugangskontrolle
 
   based on https://github.com/MakeYourSchool/52-RFID-Leser
   and https://www.youtube.com/watch?v=dJXTgtIMUPw
@@ -39,7 +39,7 @@ void setup() {
         1;
     }
     delay(500);
-    Serial.println("RFID_Lesegeraet_programmieren.ino");
+    Serial.println("RFID_125kHz-zugangskontrolle.ino");
 
     // die Geschwindigkeit des RFID Lesers
     rfidSerial.begin(9600);
