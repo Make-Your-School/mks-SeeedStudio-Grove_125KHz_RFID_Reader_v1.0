@@ -1,5 +1,6 @@
 // Beispiel für eine Zugangskontrolle mit RFID Karten.
 // für eine Anleitung schaue in die readme.md Datei.
+// Bauteil: mks-SeeedStudio-Grove_125KHz_RFID_Reader_v1.0
 
 /*
   RFID_125kHz-zugangskontrolle
