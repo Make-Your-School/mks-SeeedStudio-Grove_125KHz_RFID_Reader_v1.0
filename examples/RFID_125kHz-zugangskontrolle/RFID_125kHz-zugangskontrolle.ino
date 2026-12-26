@@ -10,6 +10,9 @@
 
   modified on 16 Dec 2025
   by klemens wohlfarth, added comments
+
+  modified on 26 Dec 2026
+  by klemens wohlfarth, renamed variables + split reading and checking into separate functions
 */
 
 #include <SoftwareSerial.h>
@@ -19,16 +22,17 @@ const int rxPin = 2;
 // auf diesem Pin sendet der Arduino Daten an den RFID Leser
 const int txPin = 3;
 // ID unserer Zugangskarte (12 Zeichen)
-const char zugangsKarte[] = "0113E8B0CE84";
+const char zugangsKarteID[] = "0113E8B0CE84";
 
 // eine zweite Serielle Verbindung - zum RFID Leser
 SoftwareSerial rfidSerial(rxPin, txPin);
 
 // eine Karten ID hat 12 Zeichen. dazu kommt die Ende-Markierung '\0'
 const int idLaenge = 12;
-char kartenID[idLaenge + 1];
+// in kartenIDZwischenspeicher speichern wir die ID der aktuell angelegten Karte
+char kartenIDZwischenspeicher[idLaenge + 1];
 // Anzahl der bisher empfangenen Zeichen
-int anzahl = 0;
+int zeichenGelesen = 0;
 
 void setup() {
     delay(500);
@@ -47,37 +51,57 @@ void setup() {
 }
 
 void loop() {
+    bool karteFertigGelesen = leseKarte();
+
+    if(karteFertigGelesen) {
+
+        // Karte zu Ende gelesen
+        Serial.print("Karte: ");
+        Serial.println(kartenIDZwischenspeicher);
+
+        bool istKorrekteKarte = pruefeKarte();
+
+        if (istKorrekteKarte) {
+            // korrekte Karte angelegt
+            Serial.println("Zugang erlaubt");
+        } else {
+            // falsche Karte angelegt
+            Serial.println("Zugang verweigert");
+        }
+
+    }
+}
+
+// gibt true zurück, wenn eine Karte komplett gelesen wurde
+bool leseKarte() {
     // gibt es nichts zu lesen, sind wir fertig
     if (rfidSerial.available() == 0) {
-        return;
+        return false;
     }
     char zeichen = rfidSerial.read();
 
     if (zeichen == 0x02) {
         // das Zeichen 0x02 markiert den Start der Karten ID
-        anzahl = 0;
+        zeichenGelesen = 0;
     } else if (zeichen == 0x03) {
         // das Zeichen 0x03 markiert das Ende der Karten ID.
         // mit '\0' wird daraus ein Text
-        kartenID[anzahl] = '\0';
-        pruefeKarte();
-        anzahl = 0;
-    } else if (anzahl < idLaenge) {
+        kartenIDZwischenspeicher[zeichenGelesen] = '\0';
+        zeichenGelesen = 0;
+        return true;
+    } else if (zeichenGelesen < idLaenge) {
         // alle anderen Zeichen sind Teil der Karten ID
-        kartenID[anzahl] = zeichen;
-        anzahl++;
+        kartenIDZwischenspeicher[zeichenGelesen] = zeichen;
+        zeichenGelesen++;
     }
+    return false;
 }
 
-// vergleiche die Karte mit unserer Zugangskarte
-void pruefeKarte() {
-    Serial.print("Karte: ");
-    Serial.println(kartenID);
-
+// vergleiche die Karte mit unserer ZugangskarteID
+// gibt true zurück, wenn die ZugangskarteID mit der ID der
+// angehalten Karte (kartenIDZwischenspeicher) übereinstimmt,
+// sonst false
+bool pruefeKarte() {
     // strcmp vergleicht zwei Texte. 0 bedeutet: sie sind gleich
-    if (strcmp(kartenID, zugangsKarte) == 0) {
-        Serial.println("Zugang erlaubt");
-    } else {
-        Serial.println("Zugang verweigert");
-    }
+    return strcmp(kartenIDZwischenspeicher, zugangsKarteID) == 0;
 }
