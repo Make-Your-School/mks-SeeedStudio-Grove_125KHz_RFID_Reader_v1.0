@@ -13,4 +13,4 @@ Nur deine Zugangskarte bekommt Zugang.
 
 ## Eigene Zugangskarte
 
-Trage die im Monitor angezeigte ID deiner Karte im Sketch bei `zugangsKarte` ein und lade ihn erneut hoch.
+Trage die im Monitor angezeigte ID deiner Karte im Sketch bei `zugangsKarteID` ein und lade ihn erneut hoch.
