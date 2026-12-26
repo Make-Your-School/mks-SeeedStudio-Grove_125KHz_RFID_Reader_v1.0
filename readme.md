@@ -26,43 +26,23 @@ difficulty: 'advanced'
 
 ## Beschreibung
 
-RFID bezeichnet ein Sender-Empfänger-System, das vor allem zur eindeutigen Identifizierung von Objekten, Einkaufswaren oder auch Lebewesen eingesetzt wird. Der [RFID-Transponder](/part/mks-generic-RFID_Tag_125KHz/) besitzt eine eindeutige Identifikationsnummer. Das Lesegerät liest diese aus, sobald der Transponder in unmittelbarer Nähe ist. Der Transponder benötigt dabei keine Stromversorgung, da das Auslesegerät ihn kontaktlost mit Energie versorgt.
+Mit einem RFID-Leser kann dein Hack Karten oder Schlüsselanhänger erkennen, ohne dass du sie einstecken musst. Du hältst sie einfach nah an den Leser.
 
-<!-- more_details -->
+Zu RFID gehören zwei Teile:
+- Der [Transponder](/part/mks-generic-RFID_Tag_125KHz/): Zum Beispiel in Form einer Karte oder eines Anhängers. Jeder Transponder hat eine eigene Nummer.
+- Das Lesegerät: Es liest diese Nummer, sobald der Transponder nah genug ist.
 
-Der RFID-Leser lässt sich direkt oder mithilfe des [Grove Shields](/part/mks-SeeedStudio-Grove_Base_Shield_V2/) an einen Arduino oder [Raspberry Pi](/part/mks-Raspberry_Pi-4B/) über die serielle Schnittstelle UARTanschließen.
+## Wofür kann man das benutzen?
 
-Mit der RFID-Technologie lässt sich beispielsweise ein Haustür-Schloss automatisieren. 
-Individuelle RFID-Transponder müssen dann an das entsprechende Lesegerät gehalten werden und könnten so einen Schlüssel ersetzen. 
-Bei Verlust eines Transponders ließe sich dieser nachträglich ohne Austausch des Schlosses aus dem System sperren.
+RFID hilft zum Beispiel dabei, Kleidung in Geschäften oder Tiere wiederzuerkennen.
 
-Schaue dir die Beispiele im Ordner [`examples`](./examples/) an.
-Dort haben wir verschiedene Szenarien hinterlegt.
+Du könntest damit auch ein Türschloss bauen, das sich mit einer Karte statt mit einem Schlüssel öffnet. Du kannst entscheiden, welche Karten die Tür öffnen können und welche gesperrt sind.
 
-Mehr Informationen findest du im [offiziellen Wiki von Seeed Studio](https://wiki.seeedstudio.com/Grove-125KHz_RFID_Reader/) (englisch).
-Zusätzlich findet man über alle gängigen Suchmaschinen meist nur mit der Eingabe der genauen Komponenten-Bezeichnungen entsprechende Projektbeispiele und Tutorials.
+Schaue dir die Beispiele weiter unten an. Dort sind verschiedene Szenarien hinterlegt.
 
+## Video
 
-## Anschlüsse
-
-### Eingang
-
-- UART
-
-### Ausgang
-
-- 125kHz RFID
-
-## Kurz-Datenblatt
-
-- Signal Eingang: 5V
-- Betriebsspannung: 5V
-- Auslese Abstand (maximal): 70mm
-- TTL Output 9600 baudrate, 8 data bits, 1 stop bit, and no verify bit
-- Wiegand Output 26 bits Wiegand format, 1 even verify bit, 24 data bits, and 1 odd verify bit
-- Chip [`RDM630`](http://www.datarfid.com/product/showproduct.php?id=14) ([Datenblatt](https://github.com/SeeedDocument/125Khz_RFID_module-UART/blob/master/res/RDM630-Spec.pdf))
-- Lesbare Karten Typen:  EM4100, TK4200, EM4200
-
+@[youtube](https://www.youtube.com/watch?v=dJXTgtIMUPw)
 
 ## Beispiele
 
@@ -70,17 +50,35 @@ Zusätzlich findet man über alle gängigen Suchmaschinen meist nur mit der Eing
 
 ## Anleitung
 
-### Grundsätzlich:
+Den Leser schließt du am besten über das [Grove Shield](/part/mks-SeeedStudio-Grove_Base_Shield_V2/) an einen Arduino an. Wenn du einen Transponder an den Leser hältst, überträgt der Leser die Nummer des Transponders an den Arduino.
 
-- RFID-Modul am Arduino anschließen (am besten über das Grove Shield).
-  Den richtigen Port entnehmt ihr dem Beispiel-Code
-- Sobald der Arduino mit Strom versorgt wird, sollte das RFID-Modul rot blinken wenn du eine Karte an die Antenne hältst.
+### So geht's mit dem Arduino
 
-### Video
+1. Stecke das Grove Shield auf den Arduino.
+2. Verbinde den Leser mit dem Shield. Welchen Steckplatz du brauchst, steht im Beispiel-Code (oft ist es D2).
+3. Verbinde den Arduino mit dem Computer und lade den Beispiel-Code hoch.
+4. Halte eine Karte an die Antenne. Das Lesegerät sollte nun rot blinken.
 
-@[youtube](https://www.youtube.com/watch?v=dJXTgtIMUPw)
+### Es klappt nicht?
+- Ist die Karte nah genug? Probiere einen Abstand von etwa 2,5 bis 4 cm.
+- Ist es eine 125-kHz-Karte? Andere Karten erkennt der Leser nicht.
+- Stecken alle Kabel fest und im richtigen Steckplatz?
+- Stelle den Schalter am Shield auf 5V.
+- Prüfe am RFID-Leser die kleine Steckbrücke ("Jumper"). Sie muss auf U (für UART) stehen, nicht auf W.
+- Ist die Antenne am Leser angeschlossen?
+- Stecke den Leser nicht in den Anschluss „UART“, sondern z.B. in D2. Den UART-Anschluss braucht der Arduino schon, um Programme vom Computer zu empfangen.
 
-## Siehe Auch
+## Technische Daten (für Profis)
+
+- Signaleingang: 5V
+- Betriebsspannung: 5V
+- Ausleseabstand (maximal): 70mm
+- TTL Output 9600 baudrate, 8 data bits, 1 stop bit, and no verify bit
+- Wiegand Output 26 bits Wiegand format, 1 even verify bit, 24 data bits, and 1 odd verify bit
+- Chip [`RDM630`](http://www.datarfid.com/product/showproduct.php?id=14) ([Datenblatt](https://github.com/SeeedDocument/125Khz_RFID_module-UART/blob/master/res/RDM630-Spec.pdf))
+- Lesbare Kartentypen:  EM4100, TK4200, EM4200
+
+## Siehe auch
 
 - [Seeed Studio Wiki – RFID Reader](https://wiki.seeedstudio.com/Grove-125KHz_RFID_Reader/)
 
